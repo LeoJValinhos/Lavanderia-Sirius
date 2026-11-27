@@ -380,4 +380,79 @@ body {
     font-size: 2.2rem;
     color: #ffffff;
     line-height: 1;
-  }
+  }/* CARROSSEL DE INFORMAÇÕES */
+.info-carrossel {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.info-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.info-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.info-slide.active {
+  opacity: 1;
+}
+
+.info-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.info-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.45);
+  color: white;
+  border: none;
+  font-size: 20px;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  z-index: 10;
+}
+
+.info-seta:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.info-anterior { left: 12px; }
+.info-proximo { right: 12px; }
+
+.info-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.info-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.info-dots button.active {
+  background: #fff;
+}

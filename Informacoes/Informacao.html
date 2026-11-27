@@ -38,13 +38,40 @@
   <!-- CONTEÚDO PRINCIPAL -->
   <main class="main-content" id="inicio">
 
+        <!-- CARROSSEL DE INFORMAÇÕES -->
+    <section class="info-carrossel" aria-label="Destaques da Sirius">
+      <div class="info-viewport">
+        <div class="info-slide active">
+          <img src="../Img/informacao1.png" alt="Que tal lavar sem preocupação? Sabão e amaciante já estão por nossa conta">
+        </div>
+        <div class="info-slide">
+          <img src="../Img/informacao2.png" alt="Não precisa levar produtos">
+        </div>
+        <div class="info-slide">
+          <img src="../Img/informacao3.png" alt="Dosagem automática">
+        </div>
+        <div class="info-slide">
+          <img src="../Img/informacao4.png" alt="Produtos de qualidade: OMO e Comfort">
+        </div>
+        <div class="info-slide">
+          <img src="../Img/informacao5.png" alt="Mais praticidade para você">
+        </div>
+
+        <button class="info-seta info-anterior" aria-label="Slide anterior">&#10094;</button>
+        <button class="info-seta info-proximo" aria-label="Próximo slide">&#10095;</button>
+      </div>
+
+      <div class="info-dots"></div>
+    </section>
+
     <!-- 1. CARD BANNER DE TÍTULO -->
     <section class="card-banner">
       <h1>Perguntas Frequentes</h1>
       <div class="arrow-down">&#11015;</div>
     </section>
 
-    <div class="faq-container">
+
+         <div class="faq-container">
       <!-- PERGUNTA 1 -->
       <details class="faq-item">
         <summary class="faq-questao">
@@ -53,7 +80,7 @@
           <span class="faq-flecha-baixo">&darr;</span>
         </summary>
         <div class="faq-resposta">
-          <p></p>
+          <p>Não! As nossas máquinas dosam sabão líquido e amaciante automaticamente durante o ciclo. Você só precisa trazer as suas roupas.</p>
         </div>
       </details>
 
@@ -65,7 +92,7 @@
           <span class="faq-flecha-baixo">&darr;</span>
         </summary>
         <div class="faq-resposta">
-          <p></p>
+          <p>Pelo WhatsApp <a href="https://api.whatsapp.com/send?phone=5511914912097" target="_blank">(11) 91491-2097</a> ou pelo Instagram <a href="https://www.instagram.com/lavanderiasirius/" target="_blank">@lavanderiasirius</a>.</p>
         </div>
       </details>
 
@@ -77,7 +104,7 @@
           <span class="faq-flecha-baixo">&darr;</span>
         </summary>
         <div class="faq-resposta">
-          <p></p>
+          <p>Funcionamos todos os dias, 24 horas por dia.</p>
         </div>
       </details>
 
@@ -89,7 +116,7 @@
           <span class="faq-flecha-baixo">&darr;</span>
         </summary>
         <div class="faq-resposta">
-          <p></p>
+          <p>Somos uma lavanderia self-service: você pode lavar e secar as suas roupas nas nossas máquinas, no seu tempo, sem precisar de atendente.</p>
         </div>
       </details>
 
@@ -101,7 +128,7 @@
           <span class="faq-flecha-baixo">&darr;</span>
         </summary>
         <div class="faq-resposta">
-          <p></p>
+          <p>É só ir até a loja na Av. Flamingo, 1563. Faça o pagamento da máquina que quiser usar, coloque a roupa, escolha a potência no painel e aguarde.</p>
         </div>
       </details>
 
@@ -109,11 +136,11 @@
       <details class="faq-item">
         <summary class="faq-questao">
           <span class="faq-icon">?</span>
-          <span class="faq-pergunta">Outra pergunta?</span>
+          <span class="faq-pergunta">Quais formas de pagamento vocês aceitam?</span>
           <span class="faq-flecha-baixo">&darr;</span>
         </summary>
         <div class="faq-resposta">
-          <p></p>
+          <p>Aceitamos cartão e Pix, direto no totem de pagamento da loja.</p>
         </div>
       </details>
 
@@ -121,15 +148,14 @@
       <details class="faq-item">
         <summary class="faq-questao">
           <span class="faq-icon">?</span>
-          <span class="faq-pergunta">Outra pergunta?</span>
+          <span class="faq-pergunta">Tem onde esperar enquanto a roupa lava?</span>
           <span class="faq-flecha-baixo">&darr;</span>
         </summary>
         <div class="faq-resposta">
-          <p></p>
+          <p>Tem sim! Temos um espaço de espera com poltronas e bancos para você aproveitar enquanto a máquina trabalha.</p>
         </div>
       </details>
     </div>
-    
   </main>
 
   <!-- RODAPÉ (FOOTER) -->
@@ -180,22 +206,22 @@
 
   <script src="Informacao.js"></script>
 
-    <!-- SCRIPT PARA GERENCIAR PERGUNTAS -->
+      <!-- SCRIPT PARA GERENCIAR PERGUNTAS -->
   <script>
-  const details = document.querySelectorAll(".faq-item");
+    const details = document.querySelectorAll(".faq-item");
 
-  details.forEach((targetDetail) => {
-    targetDetail.addEventListener("click", (e) => {
-      e.preventDefault();
+    details.forEach((targetDetail) => {
+      const summary = targetDetail.querySelector("summary");
 
-      const isOpen = targetDetail.hasAttribute("open");
+      summary.addEventListener("click", (e) => {
+        e.preventDefault();
 
-      details.forEach((detail) => {
-        detail.removeAttribute("open");
-        });
+        const isOpen = targetDetail.hasAttribute("open");
 
-      if (!isOpen) {
-        targetDetail.setAttribute("open", "");
+        details.forEach((detail) => detail.removeAttribute("open"));
+
+        if (!isOpen) {
+          targetDetail.setAttribute("open", "");
         }
       });
     });
