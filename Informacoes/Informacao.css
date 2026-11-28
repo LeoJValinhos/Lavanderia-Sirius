@@ -168,48 +168,26 @@ body {
 }
 
 /* MODAL CONTATO */
-.contato-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.65);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
-}
-
-.contato-overlay.active {
-  display: flex;
-}
-
-.contato-box {
-  background-color: #ffffff;
-  padding: 2rem;
-  border-radius: 8px;
-  width: 90%;
-  max-width: 420px;
-  position: relative;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
-  color: #333333;
-}
-
-.close-btn {
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  background: none;
-  border: none;
-  font-size: 1.8rem;
-  cursor: pointer;
-  color: #666666;
-}
-
-.close-btn:hover {
-  color: #000000;
-}
+.contato-overlay{position:fixed;inset:0;background:rgba(5,12,45,.7);backdrop-filter:blur(6px);display:none;justify-content:center;align-items:center;padding:16px;z-index:10000}
+.contato-overlay.active{display:flex;animation:fadeIn .25s ease}
+.contato-box{position:relative;width:100%;max-width:400px;padding:28px 24px 22px;border-radius:22px;color:#fff;text-align:center;background:linear-gradient(160deg,#091e6f 0%,#1a3cb0 100%);border:1px solid rgba(255,255,255,.2);box-shadow:0 20px 50px rgba(0,0,0,.5);animation:popIn .3s ease}
+.contato-logo{width:78px;height:78px;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,.4);margin-bottom:10px}
+.contato-header h2{font-family:"Freckle Face",Arial,sans-serif;font-weight:normal;font-size:1.8rem;letter-spacing:1px;text-transform:uppercase}
+.contato-header p{font-size:.9rem;color:#d1e0ff;margin:4px 0 18px}
+.contato-opcoes{display:flex;flex-direction:column;gap:12px}
+.contato-btn{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;color:#fff;text-decoration:none;text-align:left;transition:transform .25s ease,box-shadow .25s ease}
+.contato-btn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.contato-btn img{width:34px;height:34px;object-fit:contain;transition:transform .25s}
+.contato-btn:hover img{transform:scale(1.2)}
+.contato-btn span{display:flex;flex-direction:column}
+.contato-btn small{font-size:.85rem;opacity:.9}
+.contato-zap{background:linear-gradient(135deg,#25d366,#128c7e)}
+.contato-insta{background:linear-gradient(135deg,#833ab4,#fd1d1d 55%,#fcb045)}
+.contato-info{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:.85rem;line-height:1.7;color:#d1e0ff}
+.close-btn{position:absolute;top:10px;right:12px;width:34px;height:34px;border:none;border-radius:50%;background:none;font-size:1.5rem;line-height:1;cursor:pointer;color:#fff;transition:background .2s,transform .2s}
+.close-btn:hover{background:rgba(255,255,255,.2);transform:rotate(90deg)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
 
 /* TOOLTIP DO CHATBOT */
 .chat-tooltip {
@@ -253,25 +231,50 @@ body {
   50% { transform: translateY(-5px); }
 }
 
-/* MEDIA QUERIES (RESPONSIVIDADE) */
+/*RESPONSIVIDADE*/
 @media (max-width: 768px) {
-  .nav-container {
-    flex-direction: column;
-    gap: 8px;
-  }
-
   .navbar {
     height: auto;
-    padding: 10px;
+    min-height: 75px;
+    padding: 8px 12px;
   }
 
-  body {
-    padding-top: 110px;
+  .nav-container {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .logoimg {
+    height: 64px;
+    width: auto;
   }
 
   .nav-links {
-    gap: 1rem;
-    font-size: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    padding: 0 4px;
+  }
+
+  body {
+    padding-top: 135px;
+  }
+
+  .carrossel-container {
+    height: 220px;
+  }
+
+  .sobre-card {
+    flex-direction: column;
+  }
+
+  .sobre-img {
+    max-width: 100%;
+  }
+
+  .grid-passos {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .footer {
@@ -456,3 +459,38 @@ body {
 .info-dots button.active {
   background: #fff;
 }
+
+/* ===== EFEITO DE DESTAQUE AO PASSAR O MOUSE (mesmo do "Como Funciona?") ===== */
+.step-box,.section-card,.faq-item,.card-banner,.footer-col,.card-servico-figura,.map-container,.carrossel-container,.info-viewport,.sobre-vid video,.figura-img,.icon-circle,.info-tag{transition:transform .3s ease,background-color .3s ease,box-shadow .3s ease}
+.icon-circle{display:inline-block;margin-bottom:12px}
+.footer-col{padding:10px 16px;border-radius:14px}
+@media (hover:hover){
+  .step-box:hover,.section-card:hover,.footer-col:hover{background-color:rgba(255,255,255,.1);backdrop-filter:blur(4px)}
+  .section-card:hover{background-color:rgba(255,255,255,.18)}
+  .step-box:hover,.section-card:hover,.faq-item:hover,.card-banner:hover,.footer-col:hover,.card-servico-figura:hover,.map-container:hover,.carrossel-container:hover,.info-viewport:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+  .step-box:hover .icon-circle{transform:scale(1.25)}
+  .sobre-card:hover .sobre-vid video{transform:scale(1.05)}
+  .card-servico-figura:hover .figura-img{transform:scale(1.08)}
+}
+@media (hover:hover) and (min-width:601px){
+  .info-tag:hover{transform:scale(1.08);z-index:4}
+  .info-tag.tag-topo:hover{transform:translateX(-50%) scale(1.08)}
+  .info-tag.tag-direita:hover{transform:translateY(-50%) scale(1.08)}
+}
+
+/* ===== ACESSIBILIDADE E RESPONSIVIDADE EXTRA ===== */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #79dbf1;outline-offset:3px}
+@media (max-width:600px){
+  .card-servico-figura{flex-direction:column;min-height:auto;gap:12px;padding:25px 15px}
+  .card-servico-figura .info-tag{position:static;transform:none;max-width:100%;width:100%}
+  .card-servico-figura .figura-img{order:-1}
+}
+@media (max-width:480px){
+  .card-banner{padding:22px 14px}
+  .card-banner h1{font-size:1.9rem;letter-spacing:1px}
+  .section-card{padding:16px}
+  .faq-container{padding:16px 12px}
+  .map-container{height:320px !important;min-height:320px !important}
+  .footer-col{padding:6px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}

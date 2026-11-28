@@ -64,3 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   reiniciar();
 });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') contatoOverlay.classList.remove('active');
+});

@@ -27,7 +27,7 @@
       </div>
 
       <ul class="nav-links">
-        <li><a href="../Funcionamento/funcionamento.html">Como Funciona?</a></li>
+        <li><a href="../Funcionamento/Funcionamento.html">Como Funciona?</a></li>
         <li><a href="../Localizacao/Localizacao.html">Localização</a></li>
         <li><a href="#" id="openContatoBtn">Contato</a></li>
       </ul>
@@ -77,7 +77,7 @@
         <summary class="faq-questao">
           <span class="faq-icon">?</span>
           <span class="faq-pergunta">Precisa levar sabão e amaciante?</span>
-          <span class="faq-flecha-baixo">&darr;</span>
+          <span class="faq-flecha">&darr;</span>
         </summary>
         <div class="faq-resposta">
           <p>Não! As nossas máquinas dosam sabão líquido e amaciante automaticamente durante o ciclo. Você só precisa trazer as suas roupas.</p>
@@ -89,7 +89,7 @@
         <summary class="faq-questao">
           <span class="faq-icon">?</span>
           <span class="faq-pergunta">Como posso entrar em contato?</span>
-          <span class="faq-flecha-baixo">&darr;</span>
+          <span class="faq-flecha">&darr;</span>
         </summary>
         <div class="faq-resposta">
           <p>Pelo WhatsApp <a href="https://api.whatsapp.com/send?phone=5511914912097" target="_blank">(11) 91491-2097</a> ou pelo Instagram <a href="https://www.instagram.com/lavanderiasirius/" target="_blank">@lavanderiasirius</a>.</p>
@@ -101,7 +101,7 @@
         <summary class="faq-questao">
           <span class="faq-icon">?</span>
           <span class="faq-pergunta">Qual é o nosso horário de funcionamento?</span>
-          <span class="faq-flecha-baixo">&darr;</span>
+          <span class="faq-flecha">&darr;</span>
         </summary>
         <div class="faq-resposta">
           <p>Funcionamos todos os dias, 24 horas por dia.</p>
@@ -113,7 +113,7 @@
         <summary class="faq-questao">
           <span class="faq-icon">?</span>
           <span class="faq-pergunta">Quais serviços vocês oferecem?</span>
-          <span class="faq-flecha-baixo">&darr;</span>
+          <span class="faq-flecha">&darr;</span>
         </summary>
         <div class="faq-resposta">
           <p>Somos uma lavanderia self-service: você pode lavar e secar as suas roupas nas nossas máquinas, no seu tempo, sem precisar de atendente.</p>
@@ -125,7 +125,7 @@
         <summary class="faq-questao">
           <span class="faq-icon">?</span>
           <span class="faq-pergunta">Como posso solicitar um serviço?</span>
-          <span class="faq-flecha-baixo">&darr;</span>
+          <span class="faq-flecha">&darr;</span>
         </summary>
         <div class="faq-resposta">
           <p>É só ir até a loja na Av. Flamingo, 1563. Faça o pagamento da máquina que quiser usar, coloque a roupa, escolha a potência no painel e aguarde.</p>
@@ -137,7 +137,7 @@
         <summary class="faq-questao">
           <span class="faq-icon">?</span>
           <span class="faq-pergunta">Quais formas de pagamento vocês aceitam?</span>
-          <span class="faq-flecha-baixo">&darr;</span>
+          <span class="faq-flecha">&darr;</span>
         </summary>
         <div class="faq-resposta">
           <p>Aceitamos cartão e Pix, direto no totem de pagamento da loja.</p>
@@ -149,7 +149,7 @@
         <summary class="faq-questao">
           <span class="faq-icon">?</span>
           <span class="faq-pergunta">Tem onde esperar enquanto a roupa lava?</span>
-          <span class="faq-flecha-baixo">&darr;</span>
+          <span class="faq-flecha">&darr;</span>
         </summary>
         <div class="faq-resposta">
           <p>Tem sim! Temos um espaço de espera com poltronas e bancos para você aproveitar enquanto a máquina trabalha.</p>
@@ -163,7 +163,7 @@
     <div class="footer-col">
       <h3>Redes / Links</h3>
       <div class="social-icons">
-        <a href="https://www.instagram.com/siriuslavanderia/" target="_blank" aria-label="Instagram">
+        <a href="https://www.instagram.com/lavanderiasirius/" target="_blank" aria-label="Instagram">
           <img class="social-img" src="../Img/insta.png" alt="Instagram">
         </a>
         <a href="https://api.whatsapp.com/send?phone=5511914912097" target="_blank" aria-label="WhatsApp">
@@ -181,12 +181,23 @@
   </footer>
 
   <!-- MODAL DE CONTATO -->
-  <div id="contatoOverlay" class="contato-overlay">
+  <div id="contatoOverlay" class="contato-overlay" role="dialog" aria-modal="true" aria-labelledby="contatoTitulo">
     <div class="contato-box">
-      <button id="closeContatoBtn" class="close-btn">&times;</button>
-      <h2>Entre em Contato</h2>
-      <p>Instagram: <a href="https://www.instagram.com/siriuslavanderia/" target="_blank">@lavanderiasirius</a></p> 
-      <p>WhatsApp: <a href="https://api.whatsapp.com/send?phone=5511914912097" target="_blank">Lavanderia Sirius</a></p>
+      <button id="closeContatoBtn" class="close-btn" aria-label="Fechar">&times;</button>
+      <div class="contato-header">
+        <img class="contato-logo" src="../Img/Logo.png" alt="Logo Lavanderia Sirius">
+        <h2 id="contatoTitulo">Entre em Contato</h2>
+        <p>Fale com a Lavanderia Sirius, estamos por aqui!</p>
+      </div>
+      <div class="contato-opcoes">
+        <a class="contato-btn contato-zap" href="https://api.whatsapp.com/send?phone=5511914912097" target="_blank" rel="noopener">
+          <img src="../Img/zap.png" alt=""><span><strong>WhatsApp</strong><small>(11) 91491-2097</small></span>
+        </a>
+        <a class="contato-btn contato-insta" href="https://www.instagram.com/lavanderiasirius/" target="_blank" rel="noopener">
+          <img src="../Img/insta.png" alt=""><span><strong>Instagram</strong><small>@lavanderiasirius</small></span>
+        </a>
+      </div>
+      <p class="contato-info">📍 Av. Flamingo, 1563 – São Paulo, SP<br>🕒 Todos os dias, 24 horas</p>
     </div>
   </div>
 
