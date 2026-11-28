@@ -27,7 +27,7 @@
       </div>
 
       <ul class="nav-links">
-        <li><a href="../Funcionamento/funcionamento.html">Como Funciona?</a></li>
+        <li><a href="../Funcionamento/Funcionamento.html">Como Funciona?</a></li>
         <li><a href="../Localizacao/Localizacao.html">Localização</a></li>
         <li><a href="#" id="openContatoBtn">Contato</a></li>
       </ul>
@@ -106,12 +106,23 @@
   </footer>
 
   <!-- MODAL DE CONTATO -->
-  <div id="contatoOverlay" class="contato-overlay">
+  <div id="contatoOverlay" class="contato-overlay" role="dialog" aria-modal="true" aria-labelledby="contatoTitulo">
     <div class="contato-box">
-      <button id="closeContatoBtn" class="close-btn">&times;</button>
-      <h2>Entre em Contato</h2>
-      <p>Instagram: <a href="https://www.instagram.com/lavanderiasirius/" target="_blank">@lavanderiasirius</a></p> 
-      <p>WhatsApp: <a href="https://api.whatsapp.com/send?phone=5511914912097" target="_blank">Lavanderia Sirius</a></p>
+      <button id="closeContatoBtn" class="close-btn" aria-label="Fechar">&times;</button>
+      <div class="contato-header">
+        <img class="contato-logo" src="../Img/Logo.png" alt="Logo Lavanderia Sirius">
+        <h2 id="contatoTitulo">Entre em Contato</h2>
+        <p>Fale com a Lavanderia Sirius, estamos por aqui!</p>
+      </div>
+      <div class="contato-opcoes">
+        <a class="contato-btn contato-zap" href="https://api.whatsapp.com/send?phone=5511914912097" target="_blank" rel="noopener">
+          <img src="../Img/zap.png" alt=""><span><strong>WhatsApp</strong><small>(11) 91491-2097</small></span>
+        </a>
+        <a class="contato-btn contato-insta" href="https://www.instagram.com/lavanderiasirius/" target="_blank" rel="noopener">
+          <img src="../Img/insta.png" alt=""><span><strong>Instagram</strong><small>@lavanderiasirius</small></span>
+        </a>
+      </div>
+      <p class="contato-info">📍 Av. Flamingo, 1563 – São Paulo, SP<br>🕒 Todos os dias, 24 horas</p>
     </div>
   </div>
 

@@ -45,3 +45,7 @@ prevBtn.addEventListener('click', () => mostrarSlide(slideAtual - 1));
 setInterval(() => {
     mostrarSlide(slideAtual + 1);
 }, 5000);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') contatoOverlay.classList.remove('active');
+});
